@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" fill="none">
+  <defs>
+    <pattern id="grid" width="68" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0 68 36M68 0 0 36" stroke="#a9b5ff" stroke-width=".7" opacity=".29"/>
+    </pattern>
+    <linearGradient id="top" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#becdff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#4663ff"/><stop offset="1" stop-color="#8197ff"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#93aaff"/><stop offset=".5" stop-color="#596fe4"/><stop offset="1" stop-color="#253eb6"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".44" stop-color="white"/></linearGradient>
+    <mask id="mask"><rect width="360" height="300" fill="url(#fade)"/></mask>
+    <path id="tile" d="M-102-6 -13-53Q0-60 13-53L102-6Q114 0 102 7L13 55Q0 62-13 55L-102 7Q-114 0-102-6Z"/>
+    <path id="edge" d="M-108 0H108V14Q108 18 102 21L13 69Q0 76-13 69L-102 21Q-108 18-108 14Z"/>
+  </defs>
+  <g mask="url(#mask)">
+    <rect width="360" height="300" fill="url(#grid)"/>
+    <g stroke="#c1d0ff" stroke-dasharray="4 5">
+      <path d="m0 247 113-60v-70l133-70V0M348 250l-97-51V98L105 21v-30M90 300l108-57v-74l162-85"/>
+    </g>
+    <g transform="translate(192 192)">
+      <use href="#edge" fill="url(#rim)"/>
+      <use href="#tile" fill="#314dd2" stroke="#b1bbff" stroke-width="1.5"/>
+      <use href="#edge" y="-48" fill="url(#rim)"/>
+      <use href="#tile" y="-48" fill="url(#blue)" stroke="#d4ddff" stroke-width="1.5"/>
+      <use href="#tile" y="-64" fill="#bbff68" opacity=".9"/>
+      <use href="#edge" y="-96" fill="url(#rim)"/>
+      <use href="#tile" y="-96" fill="url(#top)" stroke="white" stroke-width="1.5"/>
+      <path d="m-60-95 34-18 17 26 19-33 17 26 33-17" stroke="#3754ed" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 7)"/>
+      <path stroke="#CAFF7B" stroke-width="4" stroke-linecap="round" d="m-90 21 5 3m4 2 5 3m4 2 5 3m-23-61 5 3m4 2 5 3"/>
+    </g>
+    <g fill="#c6ff71"><circle cx="113" cy="117" r="4"/><circle cx="251" cy="199" r="4"/><circle cx="246" cy="47" r="4"/>
+      <path d="m68 55 3 10 10 3-10 3-3 10-3-10-10-3 10-3zM315 166l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    </g>
+  </g>
+</svg>

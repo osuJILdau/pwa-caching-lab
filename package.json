@@ -1,0 +1,21 @@
+{
+  "name": "pwa-caching-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevPulse — технический дайджест с офлайн-режимом",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --watch server.js server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.14"
+  }
+}

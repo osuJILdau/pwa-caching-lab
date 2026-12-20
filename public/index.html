@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#344de5">
+  <meta name="description" content="DevPulse — заметки о веб-разработке и шпаргалки для консоли браузера.">
+  <title>DevPulse — технический дайджест</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/icons/icon-192.png" width="38" height="38" alt="">DevPulse</a>
+      <h1>Технический дайджест</h1>
+      <div class="connection" role="status">
+        <span id="network">Проверка сети</span>
+        <span id="worker">Запуск Service Worker…</span>
+      </div>
+      <button id="install" class="btn secondary" hidden>Установить приложение</button>
+      <button id="refresh" class="btn" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.6 9a8 8 0 0 1 14.8 0M19.4 15a8 8 0 0 1-14.8 0"/></svg>
+        Обновить данные
+      </button>
+    </div>
+  </header>
+  <main class="wrap grid">
+    <section aria-labelledby="news-title">
+      <h2 id="news-title">Новости <span id="news-count"></span></h2>
+      <div class="meta" role="status" id="news-info">Загружаем новости…</div>
+      <div id="news"></div>
+    </section>
+    <section aria-labelledby="tips-title">
+      <h2 id="tips-title">Шпаргалки <span id="tips-count"></span></h2>
+      <div class="meta" role="status" id="tips-info">Загружаем команды…</div>
+      <div id="tips" class="sheet"></div>
+      <details>
+        <summary>Как обновляются данные?</summary>
+        <p>Новости запрашиваются у сервера. Если сеть недоступна, открывается последняя сохранённая лента.</p>
+        <p>Шпаргалки сразу читаются из кэша. В фоне загружается новая копия. Подождите секунду и ещё раз нажмите «Обновить данные».</p>
+        <p>Часы показывают время ответа сервера. Рядом указано, сколько миллисекунд заняло получение данных.</p>
+      </details>
+    </section>
+  </main>
+  <noscript>Для загрузки дайджеста включите JavaScript в браузере.</noscript>
+  <dialog aria-labelledby="article-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <span class="tag"></span>
+    <h2 id="article-title"></h2>
+    <p id="article-text"></p>
+  </dialog>
+  <template id="news-template">
+    <article class="story">
+      <span class="tag"></span>
+      <h3><button class="read"></button></h3>
+      <p></p>
+      <span class="arrow" aria-hidden="true">→</span>
+    </article>
+  </template>
+  <template id="tip-template">
+    <article class="tip">
+      <h3></h3>
+      <p></p>
+      <div class="snippet">
+        <code></code>
+        <button class="copy" title="Скопировать команду">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+          </svg>
+        </button>
+      </div>
+    </article>
+  </template>
+  <div id="notice" role="status"></div>
+</body>
+</html>
