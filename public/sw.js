@@ -3,9 +3,7 @@ const STATIC_CACHE = 'static-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'runtime-' + CACHE_VERSION;
 const APP_SHELL = [
   '/', '/index.html', '/offline.html', '/styles.css', '/app.js',
-  '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
-  '/layers.svg', '/fonts/manrope-cyrillic-wght-normal.woff2',
-  '/fonts/manrope-latin-wght-normal.woff2'
+  '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
@@ -25,6 +23,14 @@ self.addEventListener('activate', event => {
       key !== STATIC_CACHE && key !== RUNTIME_CACHE
     );
     await Promise.all(old.map(key => caches.delete(key)));
+
+    // При изменении списка файлов в той же версии убираем старую статику.
+    const cache = await caches.open(STATIC_CACHE);
+    for (const request of await cache.keys()) {
+      if (!APP_SHELL.includes(new URL(request.url).pathname)) {
+        await cache.delete(request);
+      }
+    }
   })());
 });
 

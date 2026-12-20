@@ -72,7 +72,7 @@ async function startWorker() {
   }
 }
 
-function newsCard(item) {
+function newsArticle(item) {
   const card = byId('news-template').content.firstElementChild.cloneNode(true);
   card.querySelector('.tag').textContent = item.category;
   card.querySelector('p').textContent = item.summary;
@@ -87,7 +87,7 @@ function newsCard(item) {
   return card;
 }
 
-function tipCard(item) {
+function tipEntry(item) {
   const card = byId('tip-template').content.firstElementChild.cloneNode(true);
   card.querySelector('h3').textContent = item.title;
   card.querySelector('p').textContent = item.note;
@@ -104,7 +104,9 @@ function tipCard(item) {
       await navigator.clipboard.writeText(item.code);
       notify('Команда скопирована');
     } catch {
-      notify('Выделите команду и скопируйте вручную.');
+      const selection = window.getSelection();
+      selection.selectAllChildren(code);
+      notify('Команда выделена. Скопируйте её вручную.');
     }
   });
   return card;
@@ -135,7 +137,7 @@ async function loadList(name, render) {
     time.dateTime = timestamp;
     time.title = 'Время данных на сервере · ' + timestamp;
     time.textContent = clock.format(new Date(timestamp));
-    info.replaceChildren(source, time, '·  ' + ms + ' мс');
+    info.replaceChildren('Данные на ', time, ' · ', source, ' · ', ms + ' мс');
     list.replaceChildren(...data.items.map(render));
     byId(name + '-count').textContent = data.items.length;
   } catch (error) {
@@ -148,7 +150,7 @@ async function loadList(name, render) {
 async function update() {
   refresh.disabled = true;
   try {
-    await Promise.all([loadList('news', newsCard), loadList('tips', tipCard)]);
+    await Promise.all([loadList('news', newsArticle), loadList('tips', tipEntry)]);
   } finally {
     refresh.disabled = false;
   }
